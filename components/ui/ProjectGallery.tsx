@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/utils";
 
 interface ProjectGalleryProps {
@@ -13,8 +15,8 @@ interface ProjectGalleryProps {
 }
 
 /**
- * Галерея скриншотов проекта: автопрокрутка, стрелки, индикаторы.
- * Останавливается при наведении/фокусе и при prefers-reduced-motion.
+ * Галерея скриншотов проекта: автопрокрутка, стрелки, индикаторы
+ * и полноэкранный просмотр по клику.
  */
 export function ProjectGallery({
   images,
@@ -25,6 +27,7 @@ export function ProjectGallery({
   const count = images.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const go = useCallback(
     (direction: number) => {
@@ -34,7 +37,7 @@ export function ProjectGallery({
   );
 
   useEffect(() => {
-    if (paused || count < 2) return;
+    if (paused || count < 2 || lightboxIndex !== null) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = setInterval(() => {
@@ -42,13 +45,13 @@ export function ProjectGallery({
     }, interval);
 
     return () => clearInterval(timer);
-  }, [paused, count, interval, index]);
+  }, [paused, count, interval, index, lightboxIndex]);
 
   if (count === 0) return null;
 
   return (
     <div
-      className="group/gallery relative aspect-[16/9] overflow-hidden rounded-xl border border-white/5 bg-[#0a0612]"
+      className="group/gallery relative aspect-[16/9] overflow-hidden rounded-xl border border-white/5 bg-[#0a0612] transition-[border-color,box-shadow] duration-500 hover:border-violet-400/30 hover:shadow-[0_0_45px_-12px_rgba(168,85,247,0.7)]"
       role="group"
       aria-roledescription="карусель"
       aria-label={`Галерея проекта ${title}`}
@@ -76,7 +79,7 @@ export function ProjectGallery({
         alt={`${title} — скриншот ${index + 1} из ${count}`}
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
-        className="animate-fade-in object-cover object-top"
+        className="animate-fade-in object-cover object-top transition-transform duration-700 ease-out group-hover/gallery:scale-[1.03]"
       />
 
       <div
@@ -84,7 +87,20 @@ export function ProjectGallery({
         className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/20"
       />
 
-      <span className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-white/80 backdrop-blur">
+      <button
+        type="button"
+        onClick={() => setLightboxIndex(index)}
+        aria-label={`Открыть скриншот ${title} на весь экран`}
+        className="focus-ring absolute inset-0 z-10 cursor-zoom-in"
+      >
+        <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover/gallery:bg-black/25 group-hover/gallery:opacity-100">
+          <span className="flex h-12 w-12 scale-90 items-center justify-center rounded-full border border-white/20 bg-black/50 backdrop-blur transition-transform duration-300 group-hover/gallery:scale-100">
+            <Maximize2 className="h-5 w-5 text-white" />
+          </span>
+        </span>
+      </button>
+
+      <span className="pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-white/80 backdrop-blur">
         {index + 1} / {count}
       </span>
 
@@ -94,7 +110,7 @@ export function ProjectGallery({
             type="button"
             onClick={() => go(-1)}
             aria-label="Предыдущее изображение"
-            className="focus-ring absolute top-1/2 left-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 opacity-0 backdrop-blur transition-all hover:bg-black/70 focus-visible:opacity-100 group-hover/gallery:opacity-100 max-sm:opacity-100"
+            className="focus-ring absolute top-1/2 left-3 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 opacity-0 backdrop-blur transition-all duration-300 hover:scale-110 hover:border-violet-400/60 hover:bg-violet-500/20 hover:shadow-[0_0_20px_-4px_rgba(168,85,247,0.9)] focus-visible:opacity-100 group-hover/gallery:opacity-100 max-sm:opacity-100"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -102,12 +118,12 @@ export function ProjectGallery({
             type="button"
             onClick={() => go(1)}
             aria-label="Следующее изображение"
-            className="focus-ring absolute top-1/2 right-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 opacity-0 backdrop-blur transition-all hover:bg-black/70 focus-visible:opacity-100 group-hover/gallery:opacity-100 max-sm:opacity-100"
+            className="focus-ring absolute top-1/2 right-3 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 opacity-0 backdrop-blur transition-all duration-300 hover:scale-110 hover:border-violet-400/60 hover:bg-violet-500/20 hover:shadow-[0_0_20px_-4px_rgba(168,85,247,0.9)] focus-visible:opacity-100 group-hover/gallery:opacity-100 max-sm:opacity-100"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="absolute bottom-3 left-1/2 flex max-w-[85%] -translate-x-1/2 items-center gap-1.5 overflow-hidden rounded-full border border-white/10 bg-black/45 px-2.5 py-1.5 backdrop-blur">
+          <div className="absolute bottom-3 left-1/2 z-20 flex max-w-[85%] -translate-x-1/2 items-center gap-1.5 overflow-hidden rounded-full border border-white/10 bg-black/45 px-2.5 py-1.5 backdrop-blur">
             {images.map((image, i) => (
               <button
                 key={image}
@@ -125,6 +141,19 @@ export function ProjectGallery({
           </div>
         </>
       ) : null}
+
+      <AnimatePresence>
+        {lightboxIndex !== null ? (
+          <ImageLightbox
+            key="lightbox"
+            images={images}
+            index={lightboxIndex}
+            title={title}
+            onClose={() => setLightboxIndex(null)}
+            onNavigate={setLightboxIndex}
+          />
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
