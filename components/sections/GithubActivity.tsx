@@ -21,11 +21,11 @@ type State =
   | { status: "error" };
 
 const levelStyles: Record<number, string> = {
-  0: "bg-white/[0.04] border-white/[0.06]",
-  1: "bg-violet-900/80 border-violet-800/60",
-  2: "bg-violet-700 border-violet-600/60",
-  3: "bg-violet-500 border-violet-400/60",
-  4: "bg-fuchsia-400 border-fuchsia-300/70 shadow-[0_0_8px_rgba(232,121,249,0.55)]",
+  0: "cal-0",
+  1: "cal-1",
+  2: "cal-2",
+  3: "cal-3",
+  4: "cal-4",
 };
 
 const WEEKDAYS = ["", "Пн", "", "Ср", "", "Пт", ""];
@@ -139,8 +139,8 @@ function StatCard({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300">
+    <div className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--chip-bg)] px-4 py-3">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-300">
         <Icon className="h-4 w-4" />
       </span>
       <div>
@@ -154,12 +154,12 @@ function StatCard({
 function Skeleton() {
   return (
     <div className="animate-pulse" aria-hidden>
-      <div className="mb-4 h-4 w-40 rounded bg-white/5" />
+      <div className="mb-4 h-4 w-40 rounded bg-[var(--chip-bg)]" />
       <div className="flex gap-[3px]">
         {Array.from({ length: 53 }, (_, i) => (
           <div key={i} className="flex flex-col gap-[3px]">
             {Array.from({ length: 7 }, (_, j) => (
-              <span key={j} className="h-[11px] w-[11px] rounded-[3px] bg-white/5" />
+              <span key={j} className="h-[11px] w-[11px] rounded-[3px] bg-[var(--chip-bg)]" />
             ))}
           </div>
         ))}
@@ -232,7 +232,7 @@ export function GithubActivity() {
             >
               <GitHubIcon className="h-4 w-4" />
               Профиль
-              <ArrowUpRight className="h-4 w-4 text-violet-300" />
+              <ArrowUpRight className="h-4 w-4 text-violet-600 dark:text-violet-300" />
             </a>
           }
         />
@@ -311,7 +311,7 @@ export function GithubActivity() {
             ) : (
               <>
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-[66px] animate-pulse rounded-xl border border-white/5 bg-white/[0.02]" />
+                  <div key={i} className="h-[66px] animate-pulse rounded-xl border border-[var(--line)] bg-[var(--chip-bg)]" />
                 ))}
               </>
             )}

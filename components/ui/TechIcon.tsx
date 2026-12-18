@@ -59,11 +59,13 @@ export function TechIcon({ slug, name, color, className }: TechIconProps) {
     return <Braces className={cn("h-6 w-6", className)} style={{ color }} aria-label={name} />;
   }
 
+  const isLightLogo = icon.hex.toLowerCase() === "ffffff";
+
   return (
     <svg
       viewBox="0 0 24 24"
-      className={cn("h-6 w-6", className)}
-      style={{ color }}
+      className={cn("h-6 w-6", isLightLogo && "text-foreground", className)}
+      style={isLightLogo ? undefined : { color }}
       role="img"
       aria-label={name}
     >

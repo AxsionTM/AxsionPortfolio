@@ -29,7 +29,7 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         {eyebrow ? (
-          <p className="mb-3 text-xs font-medium tracking-[0.25em] text-violet-300/80 uppercase">
+          <p className="mb-3 text-xs font-medium tracking-[0.25em] text-violet-600 dark:text-violet-300/80 uppercase">
             {eyebrow}
           </p>
         ) : null}

@@ -77,7 +77,7 @@ export function Hero() {
           <div>
             <motion.span
               {...fadeUp(0)}
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/8 px-3.5 py-1.5 text-xs text-emerald-300"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs text-emerald-700 dark:text-emerald-300"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -127,7 +127,7 @@ export function Hero() {
             className="relative mx-auto w-full max-w-md lg:max-w-none"
           >
             <div className="absolute -inset-6 rounded-[2rem] bg-violet-600/20 blur-3xl" aria-hidden />
-            <div className="glass relative rounded-2xl p-4 sm:p-5">
+            <div className="code-panel relative rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between border-b border-white/5 pb-3">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -144,7 +144,7 @@ export function Hero() {
                     <span className="w-4 shrink-0 text-right text-white/20 select-none">{i + 1}</span>
                     <span className="whitespace-pre">
                       {line.map((token, j) => (
-                        <span key={j} className={token.className}>
+                        <span key={j} className={token.className === "text-muted" ? "text-slate-400" : token.className}>
                           {token.text}
                         </span>
                       ))}
@@ -157,7 +157,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-3 pr-16 font-mono text-[10px] text-muted sm:pr-20">
+              <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-3 pr-16 font-mono text-[10px] text-slate-400 sm:pr-20">
                 <span>Python 3.12</span>
                 <span className="flex items-center gap-1.5 text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -181,7 +181,7 @@ export function Hero() {
               key={title}
               className="glass glass-hover group flex items-start gap-3 rounded-2xl p-4 sm:p-5"
             >
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300 transition-colors group-hover:bg-violet-500/25">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300 transition-colors group-hover:bg-violet-500/25">
                 <Icon className="h-5 w-5" />
               </span>
               <div>
@@ -196,7 +196,7 @@ export function Hero() {
           <a
             href="#projects"
             aria-label="Прокрутить к проектам"
-            className="focus-ring inline-flex h-11 w-7 items-start justify-center rounded-full border border-violet-400/25 p-1.5 text-violet-300 transition-colors hover:border-violet-400/60"
+            className="focus-ring inline-flex h-11 w-7 items-start justify-center rounded-full border border-violet-400/25 p-1.5 text-violet-600 dark:text-violet-300 transition-colors hover:border-violet-400/60"
           >
             <ArrowDown className="h-4 w-4 animate-bounce" />
           </a>

@@ -44,7 +44,7 @@ export function Logo({ className, size = "md", withWordmark = true }: LogoProps)
       </span>
       {withWordmark ? (
         <span className={cn("font-display font-semibold tracking-tight text-foreground", s.text)}>
-          Axsion<span className="text-violet-300">TM</span>
+          Axsion<span className="text-violet-600 dark:text-violet-300">TM</span>
         </span>
       ) : null}
     </span>

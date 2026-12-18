@@ -23,7 +23,7 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${project.title} на GitHub`}
-          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
+          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--chip-border)] text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
         >
           <GitHubIcon className="h-4 w-4" />
         </a>
@@ -34,7 +34,7 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${project.title} — демо`}
-          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
+          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--chip-border)] text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
         >
           <ExternalLink className="h-4 w-4" />
         </a>
@@ -50,7 +50,7 @@ function ProjectTags({ project }: { project: Project }) {
         <li
           key={tag}
           style={{ transitionDelay: `${i * 70}ms` }}
-          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-violet-200/80 transition-all duration-500 ease-out group-hover:border-violet-400/45 group-hover:bg-violet-500/10 group-hover:text-violet-100 group-hover:shadow-[0_0_16px_-4px_rgba(168,85,247,0.75)]"
+          className="rounded-full border border-[var(--chip-border)] bg-[var(--chip-bg)] px-2.5 py-1 font-mono text-[11px] text-violet-700/90 transition-all duration-500 ease-out group-hover:border-violet-400/45 group-hover:bg-violet-500/10 group-hover:text-violet-900 group-hover:shadow-[0_0_16px_-4px_rgba(168,85,247,0.75)] dark:text-violet-200/80 dark:group-hover:text-violet-100"
         >
           {tag}
         </li>
@@ -72,14 +72,14 @@ function FeaturedProject({ project }: { project: Project }) {
         <div className="flex flex-col gap-3 px-2 pb-2 lg:px-0">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-600 dark:text-violet-300">
                 <Icon className="h-5 w-5" />
               </span>
               <div>
                 <h3 className="font-display text-lg font-semibold text-foreground">
                   {project.title}
                 </h3>
-                <p className="text-[11px] tracking-wide text-violet-300/70 uppercase">
+                <p className="text-[11px] tracking-wide text-violet-600 dark:text-violet-300/70 uppercase">
                   Избранный проект
                 </p>
               </div>
@@ -110,7 +110,7 @@ function CompactProject({ project }: { project: Project }) {
   return (
     <article className="glass glass-hover group flex h-full flex-col gap-3 rounded-2xl p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-600 dark:text-violet-300">
           <Icon className="h-5 w-5" />
         </span>
         <ProjectLinks project={project} />
@@ -144,7 +144,7 @@ export function Projects() {
                 className="focus-ring inline-flex items-center gap-2 rounded-full border border-violet-400/25 px-4 py-2 text-sm text-muted transition-colors hover:border-violet-400/60 hover:text-foreground"
               >
                 Все проекты
-                <ArrowUpRight className="h-4 w-4 text-violet-300" />
+                <ArrowUpRight className="h-4 w-4 text-violet-600 dark:text-violet-300" />
               </a>
             }
           />

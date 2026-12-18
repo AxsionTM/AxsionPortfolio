@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -54,7 +55,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="focus-ring rounded-full px-4 py-2 text-sm text-muted transition-all duration-300 hover:bg-white/5 hover:text-foreground hover:[text-shadow:0_0_18px_rgba(192,132,252,0.55)]"
+              className="focus-ring rounded-full px-4 py-2 text-sm text-muted transition-all duration-300 hover:bg-black/5 dark:hover:bg-[var(--chip-bg)] hover:text-foreground hover:[text-shadow:0_0_18px_rgba(192,132,252,0.55)]"
             >
               {item.label}
             </a>
@@ -62,22 +63,23 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
-            className="focus-ring hidden items-center gap-2 rounded-full border border-violet-400/25 bg-white/[0.03] px-4 py-2 text-sm text-foreground transition-colors hover:border-violet-400/60 hover:bg-violet-500/10 sm:inline-flex"
+            className="focus-ring hidden items-center gap-2 rounded-full border border-violet-400/25 bg-[var(--chip-bg)] px-4 py-2 text-sm text-foreground transition-colors hover:border-violet-400/60 hover:bg-violet-500/10 sm:inline-flex"
           >
             <GitHubIcon className="h-4 w-4" />
             GitHub
-            <ArrowUpRight className="h-3.5 w-3.5 text-violet-300" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-violet-400/25 bg-white/[0.03] text-foreground lg:hidden"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-violet-400/25 bg-[var(--chip-bg)] text-foreground lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -99,7 +101,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="focus-ring rounded-xl px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-white/5 hover:text-foreground"
+                  className="focus-ring rounded-xl px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-black/5 dark:hover:bg-[var(--chip-bg)] hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -112,7 +114,7 @@ export function Header() {
               >
                 <GitHubIcon className="h-4 w-4" />
                 GitHub
-                <ArrowUpRight className="ml-auto h-4 w-4 text-violet-300" />
+                <ArrowUpRight className="ml-auto h-4 w-4 text-violet-600 dark:text-violet-300" />
               </a>
             </nav>
           </motion.div>

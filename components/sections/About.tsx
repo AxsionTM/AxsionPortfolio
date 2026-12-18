@@ -50,8 +50,8 @@ function LogoArtwork() {
         <path d="M16 4.5 27 27.5h-5.4L16 15.6l-5.6 11.9H5L16 4.5Z" fill="url(#about-logo-gradient)" />
         <path d="M11.6 23.2h8.8" stroke="url(#about-logo-gradient)" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <div className="absolute bottom-5 left-5 rounded-xl border border-white/10 bg-black/30 px-3 py-2 backdrop-blur-md">
-        <p className="font-display text-sm font-semibold text-foreground">AxsionTM</p>
+      <div className="absolute bottom-5 left-5 rounded-xl border border-white/10 bg-black/50 px-3 py-2 backdrop-blur-md">
+        <p className="font-display text-sm font-semibold text-white">AxsionTM</p>
         <p className="text-[10px] tracking-wide text-violet-300/80 uppercase">Junior Full-stack Developer</p>
       </div>
     </div>
@@ -77,8 +77,8 @@ export function About() {
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {focusAreas.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300">
+                <li key={title} className="flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--chip-bg)] p-4">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-300">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div>

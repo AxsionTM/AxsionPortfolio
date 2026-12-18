@@ -59,7 +59,7 @@ export function Contacts() {
                   <span className="block text-[11px] tracking-widest text-muted uppercase">{label}</span>
                   <span className="mt-0.5 block truncate text-sm text-foreground">{value}</span>
                 </span>
-                <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-violet-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </Reveal>
           ))}
@@ -73,7 +73,7 @@ export function Contacts() {
             />
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs tracking-[0.25em] text-violet-300/80 uppercase">Открыт к работе</p>
+                <p className="text-xs tracking-[0.25em] text-violet-600 dark:text-violet-300/80 uppercase">Открыт к работе</p>
                 <p className="font-display mt-2 text-lg font-semibold text-foreground sm:text-xl">
                   Ищу junior-позиции и интересные проекты
                 </p>

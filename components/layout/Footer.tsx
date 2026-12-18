@@ -18,7 +18,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-8 border-t border-white/5">
+    <footer className="relative mt-8 border-t border-[var(--line)]">
       <div className="container-page py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
@@ -55,7 +55,7 @@ export function Footer() {
                   href={href}
                   {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                   aria-label={label}
-                  className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_22px_-6px_rgba(168,85,247,0.9)]"
+                  className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--chip-border)] text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_22px_-6px_rgba(168,85,247,0.9)]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -64,9 +64,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/5 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 AxsionTM · Максим</p>
-          <p className="font-mono tracking-widest text-violet-300/70 uppercase">Code. Learn. Grow.</p>
+          <p className="font-mono tracking-widest text-violet-600 dark:text-violet-300/70 uppercase">Code. Learn. Grow.</p>
         </div>
       </div>
     </footer>
