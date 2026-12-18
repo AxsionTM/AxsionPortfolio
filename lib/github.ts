@@ -81,11 +81,13 @@ function buildMonths(
     const month = date.getUTCMonth();
     if (month !== lastMonth) {
       lastMonth = month;
+      const label = MONTH_LABELS[month];
       const week = Math.floor((index + firstWeekday) / 7);
       const previous = months[months.length - 1];
-      // Не ставим подпись, если до предыдущей меньше двух недель.
-      if (!previous || week - previous.index >= 2) {
-        months.push({ label: MONTH_LABELS[month], index: week });
+      // Каждый месяц подписываем один раз и не ближе двух недель к предыдущей подписи.
+      const duplicate = months.some((m) => m.label === label);
+      if (!duplicate && (!previous || week - previous.index >= 2)) {
+        months.push({ label, index: week });
       }
     }
   });
