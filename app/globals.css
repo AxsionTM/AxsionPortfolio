@@ -134,8 +134,25 @@ body {
   .glass-hover:hover {
     border-color: rgba(192, 132, 252, 0.4);
     box-shadow:
-      0 30px 70px -30px rgba(124, 58, 237, 0.45),
+      0 0 0 1px rgba(192, 132, 252, 0.1),
+      0 30px 70px -30px rgba(124, 58, 237, 0.6),
+      0 0 42px -10px rgba(168, 85, 247, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glow-hover {
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .glow-hover:hover {
+    border-color: rgba(192, 132, 252, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(192, 132, 252, 0.12),
+      0 14px 40px -16px rgba(168, 85, 247, 0.7);
   }
 
   .text-gradient {

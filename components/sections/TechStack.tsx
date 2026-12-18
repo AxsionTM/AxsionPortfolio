@@ -28,11 +28,11 @@ export function TechStack() {
                   </span>
                 </div>
                 <div className="mt-4 h-px w-full bg-linear-to-r from-violet-400/30 to-transparent" />
-                <ul className="mt-4 grid grid-cols-2 gap-2.5">
+                <ul className="mt-4 grid grid-cols-1 gap-2.5">
                   {category.items.map((tech) => (
                     <li
                       key={tech.name}
-                      className="group/tech flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-2.5 py-2 transition-colors hover:border-violet-400/30 hover:bg-violet-500/5"
+                      className="group/tech glow-hover flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-2.5 py-2 hover:bg-violet-500/5"
                     >
                       <span className="shrink-0 transition-transform duration-300 group-hover/tech:scale-110">
                         <TechIcon slug={tech.slug} name={tech.name} color={tech.color} className="h-5 w-5" />

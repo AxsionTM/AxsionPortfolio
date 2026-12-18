@@ -36,7 +36,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
+    <header className="animate-fade-in fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
       <div
         className={cn(
           "mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6",
@@ -54,7 +54,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="focus-ring rounded-full px-4 py-2 text-sm text-muted transition-colors duration-200 hover:bg-white/5 hover:text-foreground"
+              className="focus-ring rounded-full px-4 py-2 text-sm text-muted transition-all duration-300 hover:bg-white/5 hover:text-foreground hover:[text-shadow:0_0_18px_rgba(192,132,252,0.55)]"
             >
               {item.label}
             </a>

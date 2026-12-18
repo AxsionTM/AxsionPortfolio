@@ -23,7 +23,7 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${project.title} на GitHub`}
-          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-colors hover:border-violet-400/50 hover:text-foreground"
+          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
         >
           <GitHubIcon className="h-4 w-4" />
         </a>
@@ -34,7 +34,7 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${project.title} — демо`}
-          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-colors hover:border-violet-400/50 hover:text-foreground"
+          className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_20px_-5px_rgba(168,85,247,0.9)]"
         >
           <ExternalLink className="h-4 w-4" />
         </a>

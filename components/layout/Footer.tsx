@@ -37,7 +37,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="focus-ring text-sm text-muted transition-colors hover:text-foreground"
+                    className="focus-ring text-sm text-muted transition-all duration-300 hover:text-foreground hover:[text-shadow:0_0_16px_rgba(192,132,252,0.5)]"
                   >
                     {item.label}
                   </a>
@@ -55,7 +55,7 @@ export function Footer() {
                   href={href}
                   {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                   aria-label={label}
-                  className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted transition-colors hover:border-violet-400/50 hover:text-foreground"
+                  className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:border-violet-400/50 hover:text-foreground hover:shadow-[0_0_22px_-6px_rgba(168,85,247,0.9)]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
