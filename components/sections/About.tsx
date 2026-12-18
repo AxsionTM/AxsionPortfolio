@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookOpen, Database, Layers, Workflow } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -25,31 +26,20 @@ const focusAreas = [
   },
 ];
 
-function LogoArtwork() {
+function AboutArtwork() {
   return (
-    <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-violet-400/10 bg-[radial-gradient(circle_at_50%_45%,rgba(124,58,237,0.35),transparent_60%)]">
-      <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-10 rounded-full border border-violet-400/10" />
-        <div className="absolute inset-20 rounded-full border border-violet-400/10" />
-        <div className="absolute inset-32 rounded-full border border-violet-400/10" />
-        <div className="absolute top-1/2 left-0 h-px w-full bg-linear-to-r from-transparent via-violet-400/20 to-transparent" />
-        <div className="absolute top-0 left-1/2 h-full w-px bg-linear-to-b from-transparent via-violet-400/20 to-transparent" />
-      </div>
+    <div className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-violet-400/10 bg-[#0a0612]">
+      <Image
+        src="/about/workspace.jpg"
+        alt="Ночная кодинг-комната: разработчик за монитором, рядом кот"
+        fill
+        sizes="(max-width: 1024px) 100vw, 40vw"
+        className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+      />
       <div
         aria-hidden
-        className="absolute h-56 w-56 rounded-full bg-violet-600/30 blur-3xl animate-glow"
+        className="absolute inset-0 bg-linear-to-t from-black/80 via-black/5 to-transparent"
       />
-      <svg viewBox="0 0 32 32" fill="none" className="relative h-44 w-44 animate-float drop-shadow-[0_0_40px_rgba(168,85,247,0.65)] sm:h-56 sm:w-56">
-        <defs>
-          <linearGradient id="about-logo-gradient" x1="4" y1="30" x2="28" y2="2">
-            <stop stopColor="#7c3aed" />
-            <stop offset="0.55" stopColor="#a855f7" />
-            <stop offset="1" stopColor="#e879f9" />
-          </linearGradient>
-        </defs>
-        <path d="M16 4.5 27 27.5h-5.4L16 15.6l-5.6 11.9H5L16 4.5Z" fill="url(#about-logo-gradient)" />
-        <path d="M11.6 23.2h8.8" stroke="url(#about-logo-gradient)" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
       <div className="absolute bottom-5 left-5 rounded-xl border border-white/10 bg-black/50 px-3 py-2 backdrop-blur-md">
         <p className="font-display text-sm font-semibold text-white">AxsionTM</p>
         <p className="text-[10px] tracking-wide text-violet-300/80 uppercase">Junior Full-stack Developer</p>
@@ -91,7 +81,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <LogoArtwork />
+            <AboutArtwork />
           </Reveal>
         </div>
       </div>
