@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Snow } from "@/components/ui/Snow";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { GithubActivity } from "@/components/sections/GithubActivity";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Snow />
       <main className="relative">
         <Hero />
         <Projects />
