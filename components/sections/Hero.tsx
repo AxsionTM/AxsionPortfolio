@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Code2, Layers, Mail, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Aurora } from "@/components/ui/Aurora";
-import { Logo } from "@/components/ui/Logo";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 
 const directions = [
@@ -166,9 +165,6 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="glass absolute -right-3 -bottom-8 flex h-24 w-24 animate-float items-center justify-center rounded-2xl sm:-right-6 sm:h-28 sm:w-28">
-              <Logo size="lg" withWordmark={false} />
-            </div>
           </motion.div>
         </div>
 
