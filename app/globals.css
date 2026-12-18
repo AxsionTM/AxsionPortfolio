@@ -217,6 +217,26 @@ body {
     will-change: transform;
   }
 
+  .group\/activity:hover .contrib-day {
+    animation: day-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--day-delay, 0ms);
+  }
+
+  @keyframes day-pop {
+    0% {
+      opacity: 0.15;
+      transform: scale(0.55);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
   @keyframes snow-fall {
     0% {
       transform: translate3d(0, -6vh, 0);

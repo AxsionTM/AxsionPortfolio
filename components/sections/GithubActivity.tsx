@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -91,9 +92,15 @@ function ContributionCalendar({
                         key={di}
                         title={`${day.date}: ${day.count} вкладов`}
                         aria-label={`${day.date}: ${day.count} вкладов`}
+                        style={
+                          day.count > 0
+                            ? ({ "--day-delay": `${wi * 30 + di * 6}ms` } as CSSProperties)
+                            : undefined
+                        }
                         className={cn(
-                          "h-[11px] w-[11px] rounded-[3px] border transition-transform hover:scale-125",
-                          levelStyles[day.level]
+                          "h-[11px] w-[11px] rounded-[3px] border transition-transform duration-300 hover:scale-125",
+                          levelStyles[day.level],
+                          day.count > 0 && "contrib-day"
                         )}
                       />
                     );
@@ -169,6 +176,8 @@ async function requestActivity(signal?: AbortSignal): Promise<GitHubActivityData
 
 export function GithubActivity() {
   const [state, setState] = useState<State>({ status: "loading" });
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
 
   const retry = useCallback(() => {
     setState({ status: "loading" });
@@ -185,6 +194,22 @@ export function GithubActivity() {
         if (error.name !== "AbortError") setState({ status: "error" });
       });
     return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const data = state.status === "ready" ? state.data : null;
@@ -213,7 +238,13 @@ export function GithubActivity() {
         />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_260px]">
-          <div className="glass min-w-0 rounded-2xl p-4 sm:p-6">
+          <div
+            ref={cardRef}
+            className={cn(
+              "glass group/activity min-w-0 rounded-2xl p-4 transition-transform duration-700 ease-out will-change-transform sm:p-6",
+              inView && "md:scale-[1.015]"
+            )}
+          >
             {state.status === "loading" ? (
               <>
                 <p className="mb-4 text-xs text-muted">Загрузка активности…</p>
