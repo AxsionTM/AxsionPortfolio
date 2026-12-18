@@ -11,6 +11,10 @@ export const projects: Project[] = [
     demo: "https://task-flow-wheat-sigma.vercel.app/app",
     icon: "tasks",
     accent: "#a855f7",
+    images: Array.from(
+      { length: 12 },
+      (_, i) => `/projects/taskflow/taskflow-${String(i + 1).padStart(2, "0")}.png`
+    ),
   },
   {
     id: "nexora",

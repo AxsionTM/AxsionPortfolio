@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { ProjectGallery } from "@/components/ui/ProjectGallery";
 import type { Project, ProjectIcon } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -104,7 +105,15 @@ export function Projects() {
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 0.08}>
               <article className="glass glass-hover group relative h-full overflow-hidden rounded-2xl p-3 transition-transform">
-                <ProjectCover project={project} index={index} />
+                {project.images?.length ? (
+                  <ProjectGallery
+                    images={project.images}
+                    title={project.title}
+                    accent={project.accent}
+                  />
+                ) : (
+                  <ProjectCover project={project} index={index} />
+                )}
                 <div className="flex flex-col gap-3 px-2 pt-4 pb-2">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-display text-lg font-semibold text-foreground">

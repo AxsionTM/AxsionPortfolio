@@ -9,6 +9,8 @@ export interface Project {
   demo?: string;
   icon: ProjectIcon;
   accent: string;
+  /** Скриншоты проекта для галереи (пути от /public). */
+  images?: string[];
 }
 
 export interface Technology {
