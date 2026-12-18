@@ -26,22 +26,39 @@ export function ProjectGallery({
 }: ProjectGalleryProps) {
   const count = images.length;
   const [index, setIndex] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const changeIndex = useCallback(
+    (next: number) => {
+      if (next === index) return;
+      setPrevious(index);
+      setIndex(next);
+    },
+    [index]
+  );
+
   const go = useCallback(
     (direction: number) => {
-      setIndex((current) => (current + direction + count) % count);
+      changeIndex((index + direction + count) % count);
     },
-    [count]
+    [changeIndex, index, count]
   );
+
+  useEffect(() => {
+    if (previous === null) return;
+    const timer = setTimeout(() => setPrevious(null), 1000);
+    return () => clearTimeout(timer);
+  }, [previous, index]);
 
   useEffect(() => {
     if (paused || count < 2 || lightboxIndex !== null) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = setInterval(() => {
-      setIndex((current) => (current + 1) % count);
+      setPrevious(index);
+      setIndex((index + 1) % count);
     }, interval);
 
     return () => clearInterval(timer);
@@ -73,13 +90,23 @@ export function ProjectGallery({
       }}
       tabIndex={0}
     >
+      {previous !== null ? (
+        <Image
+          src={images[previous]}
+          alt=""
+          aria-hidden
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover object-top"
+        />
+      ) : null}
       <Image
         key={images[index]}
         src={images[index]}
         alt={`${title} — скриншот ${index + 1} из ${count}`}
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
-        className="animate-fade-in object-cover object-top transition-transform duration-700 ease-out group-hover/gallery:scale-[1.03]"
+        className="gallery-slide object-cover object-top transition-transform duration-1000 ease-out group-hover/gallery:scale-[1.02]"
       />
 
       <div
@@ -128,7 +155,7 @@ export function ProjectGallery({
               <button
                 key={image}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => changeIndex(i)}
                 aria-label={`Показать изображение ${i + 1}`}
                 aria-current={i === index}
                 className={cn(
