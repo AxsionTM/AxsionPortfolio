@@ -91,7 +91,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-2xl border border-violet-400/20 bg-[#0b0715]/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl lg:hidden"
           >
             <nav className="flex flex-col" aria-label="Мобильная навигация">
               {navItems.map((item) => (
@@ -99,7 +99,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="focus-ring rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                  className="focus-ring rounded-xl px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-white/5 hover:text-foreground"
                 >
                   {item.label}
                 </a>

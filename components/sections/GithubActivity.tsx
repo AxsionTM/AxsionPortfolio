@@ -48,7 +48,7 @@ function ContributionCalendar({
 
   return (
     <div className="min-w-0">
-      <div className="flex gap-2">
+      <div className="flex min-w-0 gap-2">
         <div className="mt-5 flex w-5 shrink-0 flex-col gap-[3px] pt-1 text-[9px] leading-[11px] text-muted/70">
           {WEEKDAYS.map((label, i) => (
             <span key={i} className="h-[11px]">
@@ -161,27 +161,31 @@ function Skeleton() {
   );
 }
 
+async function requestActivity(signal?: AbortSignal): Promise<GitHubActivityData> {
+  const res = await fetch("/api/github", { signal, cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as GitHubActivityData;
+}
+
 export function GithubActivity() {
   const [state, setState] = useState<State>({ status: "loading" });
 
-  const load = useCallback(async (signal?: AbortSignal) => {
+  const retry = useCallback(() => {
     setState({ status: "loading" });
-    try {
-      const res = await fetch("/api/github", { signal, cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as GitHubActivityData;
-      setState({ status: "ready", data });
-    } catch (error) {
-      if ((error as Error).name === "AbortError") return;
-      setState({ status: "error" });
-    }
+    requestActivity()
+      .then((data) => setState({ status: "ready", data }))
+      .catch(() => setState({ status: "error" }));
   }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    load(controller.signal);
+    requestActivity(controller.signal)
+      .then((data) => setState({ status: "ready", data }))
+      .catch((error: Error) => {
+        if (error.name !== "AbortError") setState({ status: "error" });
+      });
     return () => controller.abort();
-  }, [load]);
+  }, []);
 
   const data = state.status === "ready" ? state.data : null;
   const hasCalendar = Boolean(data && data.contributions.length > 0);
@@ -209,7 +213,7 @@ export function GithubActivity() {
         />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_260px]">
-          <div className="glass rounded-2xl p-4 sm:p-6">
+          <div className="glass min-w-0 rounded-2xl p-4 sm:p-6">
             {state.status === "loading" ? (
               <>
                 <p className="mb-4 text-xs text-muted">Загрузка активности…</p>
@@ -226,7 +230,7 @@ export function GithubActivity() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => load()}
+                  onClick={retry}
                   className="focus-ring inline-flex items-center gap-2 rounded-full border border-violet-400/30 px-4 py-2 text-xs text-foreground hover:bg-violet-500/10"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
@@ -248,7 +252,7 @@ export function GithubActivity() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => load()}
+                  onClick={retry}
                   className="focus-ring inline-flex items-center gap-2 rounded-full border border-violet-400/30 px-4 py-2 text-xs text-foreground hover:bg-violet-500/10"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
@@ -258,7 +262,7 @@ export function GithubActivity() {
             ) : null}
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
             {profile ? (
               <>
                 <StatCard

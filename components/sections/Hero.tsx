@@ -88,7 +88,7 @@ export function Hero() {
 
             <motion.h1
               {...fadeUp(0.08)}
-              className="font-display mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.6rem]"
+              className="font-display mt-6 text-[2rem] leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.6rem]"
             >
               Максим{" "}
               <span className="text-muted">(AxsionTM)</span>
@@ -157,7 +157,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-3 font-mono text-[10px] text-muted">
+              <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-3 pr-16 font-mono text-[10px] text-muted sm:pr-20">
                 <span>Python 3.12</span>
                 <span className="flex items-center gap-1.5 text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
