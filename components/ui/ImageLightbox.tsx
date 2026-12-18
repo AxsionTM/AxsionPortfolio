@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -57,8 +56,8 @@ export function ImageLightbox({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? 0 : 0.25 }}
-      className="fixed inset-0 z-[100] flex flex-col bg-black/85 backdrop-blur-xl"
+      transition={{ duration: reduced ? 0 : 0.4, ease: "easeOut" }}
+      className="fixed inset-0 z-[100] flex flex-col bg-black/70 backdrop-blur-2xl"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -88,18 +87,17 @@ export function ImageLightbox({
       >
         <motion.div
           key={images[index]}
-          initial={reduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
+          initial={reduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="relative h-full max-h-[80vh] w-full max-w-6xl"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex max-h-[80vh] max-w-[90vw] items-center justify-center"
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element -- размеры контейнера должны совпадать с натуральными размерами скриншота */}
+          <img
             src={images[index]}
             alt={`${title} — скриншот ${index + 1} из ${count}`}
-            fill
-            sizes="100vw"
-            className="rounded-xl object-contain shadow-[0_0_80px_-20px_rgba(168,85,247,0.55)]"
-            priority
+            decoding="async"
+            className="h-auto max-h-[80vh] w-auto max-w-[90vw] rounded-xl object-contain shadow-[0_0_90px_-20px_rgba(168,85,247,0.6)]"
           />
         </motion.div>
 
