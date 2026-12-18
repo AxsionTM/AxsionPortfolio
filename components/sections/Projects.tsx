@@ -46,10 +46,11 @@ function ProjectLinks({ project }: { project: Project }) {
 function ProjectTags({ project }: { project: Project }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Технологии проекта">
-      {project.tags.map((tag) => (
+      {project.tags.map((tag, i) => (
         <li
           key={tag}
-          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-violet-200/80"
+          style={{ transitionDelay: `${i * 70}ms` }}
+          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-violet-200/80 transition-all duration-500 ease-out group-hover:border-violet-400/45 group-hover:bg-violet-500/10 group-hover:text-violet-100 group-hover:shadow-[0_0_16px_-4px_rgba(168,85,247,0.75)]"
         >
           {tag}
         </li>
@@ -61,7 +62,7 @@ function ProjectTags({ project }: { project: Project }) {
 function FeaturedProject({ project }: { project: Project }) {
   const Icon = iconMap[project.icon];
   return (
-    <article className="glass glass-hover overflow-hidden rounded-2xl p-3 sm:p-4">
+    <article className="glass glass-hover group overflow-hidden rounded-2xl p-3 sm:p-4">
       <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-6">
         <ProjectGallery
           images={project.images!}
@@ -107,7 +108,7 @@ function FeaturedProject({ project }: { project: Project }) {
 function CompactProject({ project }: { project: Project }) {
   const Icon = iconMap[project.icon];
   return (
-    <article className="glass glass-hover flex h-full flex-col gap-3 rounded-2xl p-5">
+    <article className="glass glass-hover group flex h-full flex-col gap-3 rounded-2xl p-5">
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
           <Icon className="h-5 w-5" />
